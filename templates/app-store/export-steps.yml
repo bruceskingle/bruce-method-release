@@ -22,7 +22,10 @@
             -authenticationKeyPath "$KEY_PATH" \
             -authenticationKeyID "$API_KEY" \
             -authenticationKeyIssuerID "$API_ISSUER"{{after_export}}
-          ls -l "$RUNNER_TEMP/dist"
+          # An upload exports no files, and so makes no folder for them.
+          if [ "$DESTINATION" = export ]; then
+            ls -l "$RUNNER_TEMP/dist"
+          fi
 
       - name: Keep {{what}}
         if: ${{ env.UPLOAD != 'true' }}
